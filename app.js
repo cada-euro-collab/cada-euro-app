@@ -204,7 +204,7 @@ document.getElementById('content').addEventListener('click',e=>{const el=e.targe
 });
 document.getElementById('content').addEventListener('change',e=>{if(e.target.id==='import-file')importData(e.target.files?.[0])});
 document.querySelectorAll('.nav button').forEach(el=>el.addEventListener('click',()=>{tab=el.dataset.tab;if(tab==='movimientos')movementFilter='all';render();window.scrollTo(0,0)}));
-document.querySelector('.header').insertBefore(document.getElementById('fab'),document.getElementById('help-btn'));document.getElementById('fab').addEventListener('click',newTransaction);
+document.querySelector('.header').insertBefore(document.getElementById('fab'),document.getElementById('help-btn'));document.getElementById('fab').addEventListener('click',()=>newTransaction());
 document.getElementById('help-btn').addEventListener('click',()=>{showModal('Cómo funciona Cada Euro',`<p class="help-text"><strong>Cada Euro</strong> calcula tus ingresos y gastos del mes seleccionado. La cantidad «Dinero libre» resta también los gastos fijos programados que aún no has marcado como pagados.</p><p class="help-text">Los gastos fijos se repiten automáticamente en las fechas que hayas elegido, pero no se contabilizan como pagados sin tu confirmación.</p><p class="help-text">Los movimientos se guardan en el almacenamiento de este navegador, no en una cuenta bancaria. Haz copias de seguridad en Ajustes.</p><button class="btn wide" id="help-ok">Entendido</button>`);document.getElementById('help-ok').addEventListener('click',closeModal)});
 document.getElementById('close-modal').addEventListener('click',closeModal);
 document.getElementById('overlay').addEventListener('click',e=>{if(e.target.id==='overlay')closeModal()});
