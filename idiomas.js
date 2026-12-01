@@ -565,6 +565,63 @@ Importe demasiado grande|Amount too large|Shumë tepër e madhe|Montant trop él
         el.textContent = explanations[lang];
       }
     });
+  };  const globe = document.createElement('button');
+  globe.type = 'button';
+  globe.id = 'language-btn';
+  globe.className = 'icon-btn';
+
+  globe.innerHTML = `
+    <svg width="25" height="25"
+      viewBox="0 0 24 24"
+      fill="none" stroke="currentColor"
+      stroke-width="1.7" aria-hidden="true">
+      <circle cx="12" cy="12" r="10"/>
+      <ellipse cx="12" cy="12" rx="4.5" ry="10"/>
+      <path d="M2 12h20M4 6.5h16M4 17.5h16"/>
+    </svg>
+  `;
+
+  document.getElementById('help-btn').after(globe);
+
+  globe.addEventListener('click', () => {
+    showModal('Idioma',
+      '<div id="quick-languages"></div>');
+
+    const list =
+      document.getElementById('quick-languages');
+
+    codes.forEach(code => {
+      const button = document.createElement('button');
+
+      button.className = 'ghost wide';
+      button.type = 'button';
+      button.style.marginBottom = '10px';
+
+      button.textContent = languages[code] +
+        (lang === code ? ' ✓' : '');
+
+      button.addEventListener('click', () => {
+        lang = code;
+
+        try {
+          localStorage.setItem(key, lang);
+        } catch (e) {}
+
+        closeModal();
+        render();
+      });
+
+      list.appendChild(button);
+    });
+  });
+
+  const renderWithGlobe = render;
+
+  render = function() {
+    renderWithGlobe();
+    globe.title = translate('Idioma');
+    globe.setAttribute('aria-label',
+      translate('Idioma'));
   };
   render();
 })();
