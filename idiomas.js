@@ -622,6 +622,138 @@ Importe demasiado grande|Amount too large|Shumë tepër e madhe|Montant trop él
     globe.title = translate('Idioma');
     globe.setAttribute('aria-label',
       translate('Idioma'));
+  };  const premiumTexts = {
+    es: [
+      'Un solo pago. Para siempre.',
+      'Sin publicidad',
+      'Sin suscripciones',
+      'Sin cuotas mensuales',
+      'Todas las funciones',
+      'Obtener Premium',
+      'Restaurar compra',
+      'Próximamente disponible'
+    ],
+    en: [
+      'One payment. Forever.',
+      'No ads',
+      'No subscriptions',
+      'No monthly fees',
+      'All features',
+      'Get Premium',
+      'Restore purchase',
+      'Coming soon'
+    ],
+    sq: [
+      'Një pagesë. Përgjithmonë.',
+      'Pa reklama',
+      'Pa abonime',
+      'Pa pagesa mujore',
+      'Të gjitha funksionet',
+      'Merr Premium',
+      'Rikthe blerjen',
+      'Së shpejti'
+    ],
+    fr: [
+      'Un seul paiement. À vie.',
+      'Sans publicité',
+      'Sans abonnement',
+      'Sans frais mensuels',
+      'Toutes les fonctionnalités',
+      'Obtenir Premium',
+      'Restaurer l’achat',
+      'Disponible prochainement'
+    ],
+    it: [
+      'Un solo pagamento. Per sempre.',
+      'Senza pubblicità',
+      'Senza abbonamenti',
+      'Senza costi mensili',
+      'Tutte le funzionalità',
+      'Ottieni Premium',
+      'Ripristina acquisto',
+      'Disponibile a breve'
+    ],
+    de: [
+      'Einmal zahlen. Für immer.',
+      'Keine Werbung',
+      'Keine Abonnements',
+      'Keine Monatsgebühren',
+      'Alle Funktionen',
+      'Premium erhalten',
+      'Kauf wiederherstellen',
+      'Demnächst verfügbar'
+    ]
+  };
+
+  function renderPremiumCard() {
+    if (tab !== 'ajustes') return;
+
+    const t = premiumTexts[lang] ||
+      premiumTexts.es;
+
+    const card = document.createElement('div');
+    card.className = 'card';
+    card.id = 'premium-card';
+    card.style.cssText =
+      'border:1px solid #d5bd79;padding:20px';
+
+    const price = new Intl.NumberFormat(lang, {
+      style: 'currency',
+      currency: 'EUR'
+    }).format(1.99);
+
+    card.innerHTML = `
+      <strong style="font-size:21px">
+        👑 Cada Euro Premium
+      </strong>
+
+      <div style="font-size:34px;
+        font-weight:800;color:#146B50;
+        margin-top:12px">
+        ${price}
+      </div>
+
+      <p class="note">${t[0]}</p>
+
+      <div style="line-height:2;margin:16px 0">
+        ✓ ${t[1]}<br>
+        ✓ ${t[2]}<br>
+        ✓ ${t[3]}<br>
+        ✓ ${t[4]}
+      </div>
+
+      <button class="btn wide" disabled
+        style="opacity:.65">
+        ${t[5]} — ${price}
+      </button>
+
+      <button class="ghost wide" disabled
+        style="margin-top:10px;opacity:.65">
+        ${t[6]}
+      </button>
+
+      <p class="note"
+        style="text-align:center">
+        ${t[7]}
+      </p>
+    `;
+
+    const selector =
+      document.getElementById('language-selector');
+
+    if (selector) {
+      selector.closest('.card').after(card);
+    } else {
+      document.getElementById('content')
+        .prepend(card);
+    }
+  }
+
+  const renderBeforePremium = render;
+
+  render = function() {
+    renderBeforePremium();
+    renderPremiumCard();
   };
   render();
 })();
