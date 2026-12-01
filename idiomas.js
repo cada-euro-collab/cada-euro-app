@@ -546,6 +546,25 @@ Importe demasiado grande|Amount too large|Shumë tepër e madhe|Montant trop él
 
   window.confirm = function(message) {
     return originalConfirm(translate(String(message)));
+  };  const previousUIFinal = translateUI;
+
+  translateUI = function(root) {
+    previousUIFinal(root);
+
+    const explanations = {
+      es: 'Así se calcula: saldo anterior + ingresos − gastos pagados − pagos fijos pendientes = dinero disponible. No es el saldo de tu banco.',
+      en: 'Calculation: previous balance + income − paid expenses − pending bills = available money. This is not your bank balance.',
+      sq: 'Si llogaritet: gjendja e mëparshme + të ardhurat − shpenzimet e paguara − pagesat fikse në pritje = paratë e disponueshme. Nuk është gjendja e llogarisë bankare.',
+      fr: 'Calcul : solde précédent + revenus − dépenses payées − charges en attente = argent disponible. Ce n’est pas votre solde bancaire.',
+      it: 'Calcolo: saldo precedente + entrate − spese pagate − pagamenti in sospeso = denaro disponibile. Non è il saldo bancario.',
+      de: 'Berechnung: vorheriges Guthaben + Einnahmen − bezahlte Ausgaben − offene Fixkosten = verfügbares Geld. Dies ist nicht dein Kontostand.'
+    };
+
+    root.querySelectorAll('.hint').forEach(el => {
+      if (el.textContent.trim().startsWith('Así se calcula:')) {
+        el.textContent = explanations[lang];
+      }
+    });
   };
   render();
 })();
