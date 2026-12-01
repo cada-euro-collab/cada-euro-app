@@ -396,6 +396,156 @@ No hay gastos pagados en este mes.|No paid expenses this month.|Nuk ka shpenzime
             });
         }
       });
+  };  const finalTexts = `
+Tus datos se guardan solo en este navegador del móvil. Si borras los datos del navegador, cambias de móvil o desinstalas la app, podrías perderlos. Exporta copias con frecuencia.|Your data is stored only on this device. If you clear browser data, change phones or uninstall the app, you may lose it. Export backups regularly.|Të dhënat ruhen vetëm në këtë pajisje. Nëse fshin të dhënat, ndërron telefonin ose çinstalon aplikacionin, mund t'i humbasësh. Eksporto kopje rezervë rregullisht.|Vos données sont stockées uniquement sur cet appareil. Vous pourriez les perdre en changeant de téléphone ou en supprimant les données. Exportez régulièrement des sauvegardes.|I dati sono salvati solo su questo dispositivo. Potresti perderli cambiando telefono o cancellando i dati. Esporta regolarmente un backup.|Deine Daten werden nur auf diesem Gerät gespeichert. Beim Löschen der Browserdaten, Gerätewechsel oder Deinstallieren können sie verloren gehen. Erstelle regelmäßig Sicherungen.
+Esta versión no solicita cuentas bancarias ni envía tus movimientos a un servidor. No utiliza publicidad ni analítica. Al publicarla con un alojamiento web, ese proveedor puede registrar datos técnicos como la dirección IP.|This version does not access bank accounts or send transactions to a server. It uses no advertising or analytics. The hosting provider may record technical data such as IP addresses.|Ky version nuk kërkon llogari bankare dhe nuk dërgon transaksione në server. Nuk përdor reklama apo analiza. Ofruesi i hostingut mund të regjistrojë të dhëna teknike si adresa IP.|Cette version n'accède pas aux comptes bancaires et n'envoie pas les transactions à un serveur. Elle n'utilise ni publicité ni analyse. L'hébergeur peut enregistrer des données techniques comme l'adresse IP.|Questa versione non accede ai conti bancari e non invia movimenti a un server. Non usa pubblicità o analisi. Il servizio di hosting può registrare dati tecnici come l'indirizzo IP.|Diese Version greift nicht auf Bankkonten zu und sendet keine Buchungen an einen Server. Sie verwendet weder Werbung noch Analysen. Der Hostinganbieter kann technische Daten wie IP-Adressen erfassen.
+Cada Euro · versión 1.2 de pruebas|Cada Euro · test version 1.2|Cada Euro · versioni testues 1.2|Cada Euro · version test 1.2|Cada Euro · versione di prova 1.2|Cada Euro · Testversion 1.2
+Esta versión es una aplicación web progresiva. Aún no es una aplicación publicada en Google Play ni dispone de sincronización entre dispositivos o notificaciones automáticas.|This is a progressive web app. It is not yet published on Google Play and does not support device synchronization or automatic notifications.|Ky është një aplikacion web progresiv. Ende nuk është publikuar në Google Play dhe nuk ka sinkronizim ose njoftime automatike.|Cette application web progressive n'est pas encore publiée sur Google Play et ne propose ni synchronisation ni notifications automatiques.|Questa applicazione web progressiva non è ancora pubblicata su Google Play e non offre sincronizzazione o notifiche automatiche.|Diese progressive Web-App ist noch nicht bei Google Play veröffentlicht und bietet keine Synchronisierung oder automatischen Benachrichtigungen.
+Cómo funciona Cada Euro|How Cada Euro works|Si funksionon Cada Euro|Comment fonctionne Cada Euro|Come funziona Cada Euro|So funktioniert Cada Euro
+Cada Euro calcula tus ingresos y gastos del mes seleccionado. La cantidad «Dinero libre» resta también los gastos fijos programados que aún no has marcado como pagados.|Cada Euro calculates your monthly income and expenses. Available money also deducts pending recurring payments.|Cada Euro llogarit të ardhurat dhe shpenzimet mujore. Gjendja e disponueshme zbret edhe pagesat fikse në pritje.|Cada Euro calcule vos revenus et dépenses du mois. Le solde disponible déduit aussi les charges en attente.|Cada Euro calcola entrate e spese mensili. Il saldo disponibile sottrae anche le spese fisse in sospeso.|Cada Euro berechnet deine monatlichen Einnahmen und Ausgaben. Offene Fixkosten werden vom verfügbaren Guthaben abgezogen.
+Los gastos fijos se repiten automáticamente en las fechas que hayas elegido, pero no se contabilizan como pagados sin tu confirmación.|Recurring bills repeat on your selected dates but count as paid only after confirmation.|Pagesat fikse përsëriten në datat e zgjedhura, por llogariten si të paguara vetëm pas konfirmimit.|Les charges se répètent aux dates choisies et sont comptabilisées après confirmation.|Le spese fisse si ripetono nelle date scelte e risultano pagate solo dopo conferma.|Fixkosten wiederholen sich an den gewählten Terminen und gelten erst nach Bestätigung als bezahlt.
+Los movimientos se guardan en el almacenamiento de este navegador, no en una cuenta bancaria. Haz copias de seguridad en Ajustes.|Transactions are stored in this browser, not in a bank account. Create backups in Settings.|Transaksionet ruhen në këtë shfletues, jo në bankë. Krijo kopje rezervë te Cilësimet.|Les transactions sont stockées dans ce navigateur, pas sur un compte bancaire. Effectuez des sauvegardes dans les paramètres.|I movimenti sono salvati nel browser, non in banca. Crea backup nelle impostazioni.|Buchungen werden im Browser gespeichert, nicht auf einem Bankkonto. Erstelle Sicherungen in den Einstellungen.
+No necesitamos apellidos, edad ni correo. Puedes dejarlo vacío.|No surname, age or email is required. You can leave this blank.|Nuk kërkojmë mbiemër, moshë apo email. Mund ta lësh bosh.|Aucun nom de famille, âge ou e-mail requis. Ce champ est facultatif.|Non servono cognome, età o email. Puoi lasciarlo vuoto.|Nachname, Alter und E-Mail sind nicht erforderlich. Das Feld ist optional.
+Crea tus pagos de alquiler, préstamos, internet, gimnasio y suscripciones.|Set up your rent, loans, internet, gym and subscriptions.|Vendos pagesat e qirasë, kredive, internetit, palestrës dhe abonimeve.|Configurez votre loyer, vos prêts, internet et abonnements.|Configura affitto, prestiti, internet, palestra e abbonamenti.|Erstelle Zahlungen für Miete, Kredite, Internet, Fitnessstudio und Abos.
+Al cambiar el importe de un gasto recurrente, los pagos ya confirmados conservan su importe original.|Changing a recurring expense does not change previously confirmed payments.|Ndryshimi i shumës nuk prek pagesat e konfirmuara më parë.|La modification d'une charge ne change pas les paiements déjà confirmés.|La modifica di una spesa non cambia i pagamenti già confermati.|Eine Änderung der Fixkosten beeinflusst keine bereits bestätigten Zahlungen.
+Pon un límite mensual, por ejemplo 200 € para supermercado. El gasto cuenta cuando se registra o se confirma el pago fijo.|Set a monthly limit, for example €200 for groceries. Expenses count when recorded or confirmed.|Vendos një kufi mujor, për shembull 200 € për supermarket. Shpenzimet llogariten kur regjistrohen ose konfirmohen.|Fixez une limite mensuelle, par exemple 200 € pour les courses. Les dépenses sont comptées après enregistrement ou confirmation.|Imposta un limite mensile, ad esempio 200 € per la spesa. Le spese contano quando registrate o confermate.|Lege ein Monatslimit fest, zum Beispiel 200 € für Einkäufe. Ausgaben zählen nach Erfassung oder Bestätigung.
+Pon 0 para quitar el límite de esta categoría.|Enter 0 to remove this category limit.|Vendos 0 për të hequr kufirin.|Saisissez 0 pour supprimer la limite.|Inserisci 0 per rimuovere il limite.|Gib 0 ein, um das Limit zu entfernen.
+Solo gastos registrados o confirmados como pagados; los fijos pendientes no cuentan aquí.|Only recorded or confirmed expenses are included. Pending bills are excluded.|Përfshihen vetëm shpenzimet e regjistruara ose të konfirmuara. Pagesat në pritje nuk përfshihen.|Seules les dépenses enregistrées ou confirmées sont incluses.|Sono incluse solo le spese registrate o confermate.|Nur erfasste oder bestätigte Ausgaben werden berücksichtigt.
+Registra un gasto o confirma un pago fijo para ver tus gráficos.|Record an expense or confirm a bill to see your charts.|Regjistro një shpenzim ose konfirmo një pagesë për të parë grafikët.|Enregistrez une dépense pour afficher les graphiques.|Registra una spesa per vedere i grafici.|Erfasse eine Ausgabe, um die Diagramme anzuzeigen.
+Estos cálculos provienen únicamente de los datos que hayas registrado en Cada Euro. No representan el saldo de tu banco.|These calculations use only your recorded data, not your actual bank balance.|Këto llogaritje bazohen vetëm në të dhënat e regjistruara, jo në gjendjen bankare.|Ces calculs reposent uniquement sur vos données enregistrées, pas sur votre solde bancaire.|Questi calcoli utilizzano solo i dati registrati, non il saldo bancario.|Diese Berechnungen verwenden nur deine erfassten Daten, nicht deinen Kontostand.
+Ahorrado entre tus objetivos|Total savings across goals|Kursimet totale|Épargne totale|Risparmi totali|Gesamtersparnisse
+Meta:|Target:|Synimi:|Objectif :|Obiettivo:|Ziel:
+objetivo|goal|objektiv|objectif|obiettivo|Ziel
+objetivos|goals|objektiva|objectifs|obiettivi|Ziele
+ahorrados|saved|të kursyera|épargnés|risparmiati|gespart
+Faltan|Remaining|Mungojnë|Restant|Mancano|Fehlend
+1 objetivo(s) creados|1 goal created|1 objektiv i krijuar|1 objectif créé|1 obiettivo creato|1 erstelltes Ziel
+Otras categorías|Other categories|Kategori të tjera|Autres catégories|Altre categorie|Andere Kategorien
+Añadir ahorro|Add savings|Shto kursime|Ajouter une épargne|Aggiungi risparmio|Ersparnisse hinzufügen
+Retirar del objetivo|Withdraw savings|Tërhiq kursime|Retirer une épargne|Preleva risparmi|Ersparnisse abheben
+Cantidad que retiras (€)|Withdrawal amount (€)|Shuma që tërheq (€)|Montant retiré (€)|Importo prelevato (€)|Auszahlungsbetrag (€)
+Cantidad que añades (€)|Contribution amount (€)|Shuma që shton (€)|Montant ajouté (€)|Importo aggiunto (€)|Einzahlungsbetrag (€)
+Esto es un seguimiento manual: no retira dinero de tus movimientos ni de tu banco.|This is manual tracking. It does not withdraw money from your transactions or bank account.|Ky është regjistrim manual. Nuk tërheq para nga banka apo transaksionet.|Ce suivi manuel ne retire pas d'argent de votre compte.|Questo monitoraggio manuale non preleva denaro dalla banca.|Dies ist eine manuelle Erfassung ohne Abbuchung vom Bankkonto.
+Solo se actualiza el seguimiento de tu meta, no tus ingresos o gastos.|Only your savings goal is updated, not your income or expenses.|Përditësohet vetëm objektivi, jo të ardhurat apo shpenzimet.|Seul votre objectif est actualisé, pas vos revenus ou dépenses.|Si aggiorna solo l'obiettivo, non entrate o spese.|Nur dein Sparziel wird aktualisiert, nicht deine Einnahmen oder Ausgaben.
+Puedes corregir el importe ahorrado cuando quieras. Esta función no mueve dinero ni se conecta con tus cuentas bancarias.|You can edit your savings amount at any time. This feature does not move money or connect to bank accounts.|Mund ta ndryshosh shumën e kursyer kur të duash. Nuk kryen transferta bankare.|Vous pouvez modifier le montant épargné à tout moment. Aucun transfert bancaire n'est effectué.|Puoi modificare i risparmi in qualsiasi momento. Non vengono effettuati trasferimenti bancari.|Du kannst den Sparbetrag jederzeit ändern. Es werden keine Banküberweisungen ausgeführt.
+Aún no tienes objetivos. Crea el primero con el botón «+ Nuevo».|No savings goals yet. Create one with + New.|Nuk ke ende objektiva. Krijo një me + I ri.|Aucun objectif. Créez-en un avec + Nouveau.|Nessun obiettivo. Creane uno con + Nuovo.|Noch keine Sparziele. Erstelle eines mit + Neu.
+Editar gasto recurrente|Edit recurring bill|Ndrysho pagesën fikse|Modifier la charge|Modifica spesa fissa|Fixkosten bearbeiten
+Ej. Pedido por internet|E.g. Online order|P.sh. Porosi online|Ex. Commande en ligne|Es. Ordine online|Z. B. Onlinebestellung
+Ej. Alquiler o gimnasio|E.g. Rent or gym|P.sh. Qira ose palestër|Ex. Loyer ou sport|Es. Affitto o palestra|Z. B. Miete oder Fitnessstudio
+Ej. Fondo de emergencia|E.g. Emergency fund|P.sh. Fond emergjence|Ex. Fonds d'urgence|Es. Fondo di emergenza|Z. B. Notfallfonds
+Ej. Mascotas|E.g. Pets|P.sh. Kafshë shtëpiake|Ex. Animaux|Es. Animali|Z. B. Haustiere
+Ej. María|E.g. Maria|P.sh. Maria|Ex. Marie|Es. Maria|Z. B. Maria
+Movimiento guardado ✓|Transaction saved ✓|Transaksioni u ruajt ✓|Transaction enregistrée ✓|Movimento salvato ✓|Buchung gespeichert ✓
+Movimiento actualizado ✓|Transaction updated ✓|Transaksioni u përditësua ✓|Transaction actualisée ✓|Movimento aggiornato ✓|Buchung aktualisiert ✓
+Movimiento eliminado|Transaction deleted|Transaksioni u fshi|Transaction supprimée|Movimento eliminato|Buchung gelöscht
+Gasto fijo guardado ✓|Bill saved ✓|Pagesa fikse u ruajt ✓|Charge enregistrée ✓|Spesa fissa salvata ✓|Fixkosten gespeichert ✓
+Gasto fijo eliminado ✓|Bill deleted ✓|Pagesa fikse u fshi ✓|Charge supprimée ✓|Spesa fissa eliminata ✓|Fixkosten gelöscht ✓
+Pago confirmado ✓|Payment confirmed ✓|Pagesa u konfirmua ✓|Paiement confirmé ✓|Pagamento confermato ✓|Zahlung bestätigt ✓
+Pago omitido|Payment skipped|Pagesa u anashkalua|Paiement ignoré|Pagamento saltato|Zahlung übersprungen
+Pago vuelto a pendiente|Payment marked pending|Pagesa në pritje|Paiement remis en attente|Pagamento in sospeso|Zahlung wieder offen
+Perfil actualizado ✓|Profile updated ✓|Profili u përditësua ✓|Profil actualisé ✓|Profilo aggiornato ✓|Profil aktualisiert ✓
+Presupuesto actualizado ✓|Budget updated ✓|Buxheti u përditësua ✓|Budget actualisé ✓|Budget aggiornato ✓|Budget aktualisiert ✓
+Categoría añadida ✓|Category added ✓|Kategoria u shtua ✓|Catégorie ajoutée ✓|Categoria aggiunta ✓|Kategorie hinzugefügt ✓
+Objetivo guardado ✓|Goal saved ✓|Objektivi u ruajt ✓|Objectif enregistré ✓|Obiettivo salvato ✓|Ziel gespeichert ✓
+Objetivo eliminado|Goal deleted|Objektivi u fshi|Objectif supprimé|Obiettivo eliminato|Ziel gelöscht
+Ahorro añadido ✓|Savings added ✓|Kursimet u shtuan ✓|Épargne ajoutée ✓|Risparmio aggiunto ✓|Ersparnisse hinzugefügt ✓
+Retirada registrada ✓|Withdrawal recorded ✓|Tërheqja u regjistrua ✓|Retrait enregistré ✓|Prelievo registrato ✓|Auszahlung erfasst ✓
+Copia preparada para guardar|Backup ready to save|Kopja gati për ruajtje|Sauvegarde prête|Backup pronto|Sicherung bereit
+Copia restaurada ✓|Backup restored ✓|Kopja u rikthye ✓|Sauvegarde restaurée ✓|Backup ripristinato ✓|Sicherung wiederhergestellt ✓
+Datos borrados|Data deleted|Të dhënat u fshinë|Données supprimées|Dati eliminati|Daten gelöscht
+Introduce una cantidad válida|Enter a valid amount|Vendos një shumë të vlefshme|Saisissez un montant valide|Inserisci un importo valido|Gib einen gültigen Betrag ein
+Comprueba el importe, concepto y fecha.|Check amount, description and date.|Kontrollo shumën, përshkrimin dhe datën.|Vérifiez le montant, la description et la date.|Controlla importo, descrizione e data.|Prüfe Betrag, Beschreibung und Datum.
+Comprueba los datos del gasto fijo.|Check the recurring payment details.|Kontrollo të dhënat e pagesës fikse.|Vérifiez les données de la charge.|Controlla i dati della spesa fissa.|Prüfe die Fixkostendaten.
+Esta categoría ya existe.|This category already exists.|Kjo kategori ekziston.|Cette catégorie existe déjà.|Questa categoria esiste già.|Diese Kategorie existiert bereits.
+Revisa el nombre y las cantidades.|Check the name and amounts.|Kontrollo emrin dhe shumat.|Vérifiez le nom et les montants.|Controlla nome e importi.|Prüfe Name und Beträge.
+No puedes retirar más de lo que has registrado.|You cannot withdraw more than you have saved.|Nuk mund të tërheqësh më shumë se kursimet e regjistruara.|Vous ne pouvez pas retirer plus que votre épargne.|Non puoi prelevare più di quanto risparmiato.|Du kannst nicht mehr als deine Ersparnisse abheben.
+Importe demasiado grande|Amount too large|Shumë tepër e madhe|Montant trop élevé|Importo troppo elevato|Betrag zu groß
+¿Restaurar esta copia? Sustituirá TODOS los datos actuales. Exporta primero una copia si los necesitas.|Restore this backup? ALL current data will be replaced. Export a backup first if needed.|Të rikthehet kopja? TË GJITHA të dhënat aktuale do të zëvendësohen. Eksporto fillimisht një kopje nëse nevojitet.|Restaurer cette sauvegarde ? TOUTES les données actuelles seront remplacées. Exportez une copie si nécessaire.|Ripristinare il backup? TUTTI i dati attuali verranno sostituiti. Esporta prima una copia se necessario.|Sicherung wiederherstellen? ALLE aktuellen Daten werden ersetzt. Exportiere bei Bedarf zuerst eine Sicherung.
+¿Seguro que quieres BORRAR todos los movimientos, gastos fijos, presupuestos y objetivos? Esta acción no se puede deshacer sin una copia de seguridad.|Delete ALL transactions, bills, budgets and goals? This cannot be undone without a backup.|Të fshihen TË GJITHA transaksionet, pagesat, buxhetet dhe objektivat? Nuk mund të rikthehen pa kopje rezervë.|Supprimer TOUTES les transactions, charges, budgets et objectifs ? Cette action est irréversible sans sauvegarde.|Eliminare TUTTI i movimenti, spese fisse, budget e obiettivi? Non è possibile annullare senza backup.|ALLE Buchungen, Fixkosten, Budgets und Ziele löschen? Ohne Sicherung ist dies unwiderruflich.
+Última confirmación: ¿borrar todos los datos locales?|Final confirmation: delete all local data?|Konfirmimi i fundit: të fshihen të gjitha të dhënat lokale?|Dernière confirmation : effacer toutes les données locales ?|Ultima conferma: eliminare tutti i dati locali?|Letzte Bestätigung: alle lokalen Daten löschen?
+`;
+
+  finalTexts.trim().split('\n').forEach(line => {
+    const row = line.trim().split('|');
+    if (row.length === 6) {
+      dictionary.set(row[0], row);
+    }
+  });
+
+  const previousTranslateUI = translateUI;
+
+  translateUI = function(root) {
+    previousTranslateUI(root);
+
+    if (!root || lang === 'es') return;
+
+    root.querySelectorAll('[placeholder]')
+      .forEach(el => {
+        el.placeholder = translate(el.placeholder);
+      });
+
+    root.querySelectorAll('[aria-label], [title]')
+      .forEach(el => {
+        ['aria-label', 'title'].forEach(attr => {
+          if (el.hasAttribute(attr)) {
+            el.setAttribute(attr,
+              translate(el.getAttribute(attr)));
+          }
+        });
+      });
+
+    root.querySelectorAll('.goal-details strong, .goal-details span, .goal-heading .detail, .saving-summary small')
+      .forEach(el => {
+        let value = el.textContent;
+        value = value.replace(/^Meta:/,
+          translate('Meta:'));
+        value = value.replace(/^Faltan/,
+          translate('Faltan'));
+        value = value.replace(/ahorrados$/,
+          translate('ahorrados'));
+        value = value.replace(/objetivos$/,
+          translate('objetivos'));
+        value = value.replace(/objetivo$/,
+          translate('objetivo'));
+        el.textContent = translate(value);
+      });
+
+    root.querySelectorAll('.insight-link small')
+      .forEach(el => {
+        if (el.textContent ===
+          '1 ' + translate('objetivo(s) creados')) {
+          el.textContent =
+            translate('1 objetivo(s) creados');
+        }
+      });
+
+    root.querySelectorAll('.budget-head strong')
+      .forEach(el => {
+        for (const cat of BASE_CATS) {
+          if (el.textContent.endsWith(' ' + cat)) {
+            el.textContent = el.textContent.slice(
+              0, -cat.length) + translate(cat);
+            break;
+          }
+        }
+      });
+  };
+
+  const previousNotify = notify;
+
+  notify = function(message) {
+    previousNotify(translate(message));
+  };
+
+  const originalAlert = window.alert.bind(window);
+  const originalConfirm = window.confirm.bind(window);
+
+  window.alert = function(message) {
+    originalAlert(translate(String(message)));
+  };
+
+  window.confirm = function(message) {
+    return originalConfirm(translate(String(message)));
   };
   render();
 })();
