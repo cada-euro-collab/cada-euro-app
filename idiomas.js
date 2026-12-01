@@ -754,6 +754,231 @@ Importe demasiado grande|Amount too large|Shumë tepër e madhe|Montant trop él
   render = function() {
     renderBeforePremium();
     renderPremiumCard();
+  };  const themeKey = 'cada-euro-theme';
+  let themeMode = 'auto';
+
+  try {
+    themeMode = localStorage.getItem(themeKey)
+      || 'auto';
+  } catch (e) {}
+
+  if (!['light','dark','auto'].includes(themeMode)) {
+    themeMode = 'auto';
+  }
+
+  const systemTheme = window.matchMedia(
+    '(prefers-color-scheme: dark)'
+  );
+
+  const darkStyle = document.createElement('style');
+
+  darkStyle.textContent = `
+    html[data-theme="dark"] {
+      color-scheme: dark;
+      --dark:#103F33;
+      --green:#237B5C;
+      --green-soft:#243D32;
+      --bg:#101C18;
+      --muted:#A8BCB2;
+      --stroke:#35483E;
+      --red:#FFA59A;
+      --gold:#F2C678;
+      --text:#EAF3EE;
+    }
+
+    html[data-theme="dark"] body {
+      background:var(--bg);
+    }
+
+    [data-theme="dark"] .card,
+    [data-theme="dark"] .tile,
+    [data-theme="dark"] .modal,
+    [data-theme="dark"] .nav,
+    [data-theme="dark"] .insight-link,
+    [data-theme="dark"] .stat-number,
+    [data-theme="dark"] .monthbar button,
+    [data-theme="dark"] .filter-chip,
+    [data-theme="dark"] .donut-center,
+    [data-theme="dark"] input,
+    [data-theme="dark"] select,
+    [data-theme="dark"] textarea {
+      background:#20332B;
+      color:var(--text);
+      border-color:var(--stroke);
+    }
+
+    [data-theme="dark"] .good,
+    [data-theme="dark"] .greeting,
+    [data-theme="dark"] .tile-button small {
+      color:#87DDB3;
+    }
+
+    [data-theme="dark"] .hint,
+    [data-theme="dark"] .comparison-result,
+    [data-theme="dark"] .ghost,
+    [data-theme="dark"] .tiny,
+    [data-theme="dark"] .pill,
+    [data-theme="dark"] .insight-icon,
+    [data-theme="dark"] .goal-percent,
+    [data-theme="dark"] .glyph {
+      background:#294638;
+      color:#A0E4BE;
+    }
+
+    [data-theme="dark"] .pill.warn {
+      background:#47391F;
+      color:#F2C678;
+    }
+
+    [data-theme="dark"] .danger,
+    [data-theme="dark"] .tiny-red,
+    [data-theme="dark"] .pill.bad {
+      background:#492C29;
+      color:#FFA59A;
+    }
+
+    [data-theme="dark"] .line {
+      border-color:var(--stroke);
+    }
+
+    [data-theme="dark"] .nav button {
+      color:#B0C4B9;
+    }
+
+    [data-theme="dark"] .nav button.active,
+    [data-theme="dark"] .finance-tab.selected {
+      background:#294638;
+      color:#A0E4BE;
+    }
+
+    [data-theme="dark"] .finance-tabs,
+    [data-theme="dark"] .switcher button,
+    [data-theme="dark"] .bar,
+    [data-theme="dark"] .goal-progress,
+    [data-theme="dark"] .category-track,
+    [data-theme="dark"] .compare-track {
+      background:#304339;
+      color:var(--text);
+    }
+
+    [data-theme="dark"] .finance-tab {
+      color:#B0C4B9;
+    }
+
+    [data-theme="dark"] .switcher button.selected,
+    [data-theme="dark"] .filter-chip.active,
+    [data-theme="dark"] .btn {
+      background:#237B5C;
+      color:white;
+    }
+
+    [data-theme="dark"] .tile-button:active {
+      background:#294638;
+    }
+
+    [data-theme="dark"] #premium-card > div:first-of-type {
+      color:#87DDB3 !important;
+    }
+
+    [data-theme="dark"] #language-selector {
+      border-color:var(--stroke) !important;
+    }
+  `;
+
+  document.head.appendChild(darkStyle);
+
+  function applyTheme() {
+    const dark = themeMode === 'dark' ||
+      (themeMode === 'auto' &&
+        systemTheme.matches);
+
+    document.documentElement.dataset.theme =
+      dark ? 'dark' : 'light';
+
+    const meta = document.querySelector(
+      'meta[name="color-scheme"]'
+    );
+
+    if (meta) {
+      meta.content = dark ? 'dark' : 'light';
+    }
+  }
+
+  const themeTexts = {
+    es:['Aspecto','Modo claro','Modo oscuro','Automático'],
+    en:['Appearance','Light mode','Dark mode','Automatic'],
+    sq:['Pamja','Modaliteti i çelët','Modaliteti i errët','Automatik'],
+    fr:['Apparence','Mode clair','Mode sombre','Automatique'],
+    it:['Aspetto','Modalità chiara','Modalità scura','Automatico'],
+    de:['Darstellung','Hellmodus','Dunkelmodus','Automatisch']
   };
+
+  function renderThemeSettings() {
+    if (tab !== 'ajustes') return;
+
+    const t = themeTexts[lang] || themeTexts.es;
+
+    const card = document.createElement('div');
+    card.className = 'card';
+    card.id = 'theme-card';
+
+    const title = document.createElement('strong');
+    title.textContent = t[0];
+
+    const select = document.createElement('select');
+
+    select.setAttribute('aria-label', t[0]);
+    select.style.cssText =
+      'width:100%;padding:12px;margin-top:12px;border:1px solid var(--stroke);border-radius:10px';
+
+    ['light','dark','auto'].forEach((value,i) => {
+      const option = document.createElement('option');
+
+      option.value = value;
+      option.textContent = t[i+1];
+      option.selected = themeMode === value;
+      select.appendChild(option);
+    });
+
+    select.addEventListener('change', () => {
+      themeMode = select.value;
+
+      try {
+        localStorage.setItem(themeKey, themeMode);
+      } catch (e) {}
+
+      applyTheme();
+    });
+
+    card.append(title,select);
+
+    const premium =
+      document.getElementById('premium-card');
+
+    if (premium) {
+      premium.before(card);
+    } else {
+      document.getElementById('content')
+        .prepend(card);
+    }
+  }
+
+  const renderBeforeTheme = render;
+
+  render = function() {
+    renderBeforeTheme();
+    applyTheme();
+    renderThemeSettings();
+  };
+
+  if (systemTheme.addEventListener) {
+    systemTheme.addEventListener(
+      'change', applyTheme
+    );
+  } else if (systemTheme.addListener) {
+    systemTheme.addListener(applyTheme);
+  }
+
+  applyTheme();
   render();
 })();
